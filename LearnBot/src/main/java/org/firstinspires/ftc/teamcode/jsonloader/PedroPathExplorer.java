@@ -11,7 +11,6 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import java.util.Locale;
-import org.firstinspires.ftc.teamcode.learnbot.components.PedroDrivebase;
 
 @Utility(name = "Path Explorer")
 public class PedroPathExplorer extends OpMode {
@@ -51,7 +50,7 @@ public class PedroPathExplorer extends OpMode {
         // create your PedroPath follower. If you want to try it without
         // a drivable robot, uncomment the Follower class above, and change
         // this line to "return new Follower();"
-        return PedroDrivebase.createFollower(map);
+        return PedroConstants.create(map);
     }
 
     Follower f;
@@ -88,9 +87,6 @@ public class PedroPathExplorer extends OpMode {
 
     @Override
     public void init() {
-        topMenu = Values;
-        nameMenu = -1;
-        itemState = -1;
         f = getFollower(hardwareMap);
         status = PedroViz.LoadJSON(hardwareMap);
         okay = PedroViz.Loaded();
@@ -144,7 +140,6 @@ public class PedroPathExplorer extends OpMode {
             log("Press A/B/X/Y to abort");
             if (check()) {
                 f.stop();
-                f.manual();
             }
             update();
             return;
@@ -233,12 +228,6 @@ public class PedroPathExplorer extends OpMode {
             }
         }
         update();
-    }
-
-    @Override
-    public void stop() {
-        f.manual();
-        f.manual(0, 0, 0);
     }
 
     private void displayRange(String header, String[] items, int sel) {
