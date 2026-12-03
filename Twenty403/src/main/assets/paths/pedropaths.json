@@ -1,118 +1,6 @@
 {
   "values": {},
   "poses": {
-    "start": {
-      "X": {
-        "val": 11.265
-      },
-      "Y": {
-        "val": 87.872
-      },
-      "heading": {
-        "angle": {
-          "val": 90
-        },
-        "inRadians": false
-      }
-    },
-    "point2": {
-      "X": {
-        "val": 12.5416
-      },
-      "Y": {
-        "val": 12.1836
-      },
-      "heading": {
-        "angle": {
-          "val": -90
-        },
-        "inRadians": false
-      }
-    },
-    "point3Start": {
-      "X": {
-        "val": 16.5416
-      },
-      "Y": {
-        "val": 12.1836
-      },
-      "heading": {
-        "angle": {
-          "val": -90
-        },
-        "inRadians": false
-      }
-    },
-    "point3": {
-      "X": {
-        "val": 57.6944
-      },
-      "Y": {
-        "val": 14.8357
-      },
-      "heading": {
-        "angle": {
-          "val": -90
-        },
-        "inRadians": false
-      }
-    },
-    "point4": {
-      "X": {
-        "val": 14.0421
-      },
-      "Y": {
-        "val": 93.099
-      },
-      "heading": {
-        "angle": {
-          "val": -90
-        },
-        "inRadians": false
-      }
-    },
-    "gardenLaunch": {
-      "X": {
-        "val": 58.25
-      },
-      "Y": {
-        "val": 11.1
-      },
-      "heading": {
-        "angle": {
-          "val": -90
-        },
-        "inRadians": false
-      }
-    },
-    "northStart": {
-      "X": {
-        "val": 10
-      },
-      "Y": {
-        "val": 135.7
-      },
-      "heading": {
-        "angle": {
-          "val": 90
-        },
-        "inRadians": false
-      }
-    },
-    "northToLaunchControl": {
-      "X": {
-        "val": 61.81
-      },
-      "Y": {
-        "val": 98.04
-      },
-      "heading": {
-        "angle": {
-          "val": 0
-        },
-        "inRadians": false
-      }
-    },
     "northPark": {
       "X": {
         "val": 15.4
@@ -141,12 +29,20 @@
         "inRadians": false
       }
     },
-    "point1": {
+    "northLaunchControl": {
       "X": {
-        "val": 57.663
+        "val": 60
       },
       "Y": {
-        "val": 15.2174
+        "val": 105
+      }
+    },
+    "gardenStart": {
+      "X": {
+        "val": 59
+      },
+      "Y": {
+        "val": 12
       },
       "heading": {
         "angle": {
@@ -155,68 +51,64 @@
         "inRadians": false
       }
     },
-    "point1Control1": {
+    "gardenIntake": {
       "X": {
-        "val": 16.565
+        "val": 11
       },
       "Y": {
-        "val": 20.2398
+        "val": 10
       },
       "heading": {
         "angle": {
-          "val": 0
+          "val": -90
         },
         "inRadians": false
       }
     },
-    "point2Control1": {
+    "gardenStartToIntakeControl": {
       "X": {
-        "val": 14.2309
+        "val": 16
       },
       "Y": {
-        "val": 39.9398
+        "val": 46
+      }
+    },
+    "gardenToLaunchControl": {
+      "X": {
+        "val": 27
+      },
+      "Y": {
+        "val": 54
+      }
+    },
+    "gardenPark": {
+      "X": {
+        "val": 19
+      },
+      "Y": {
+        "val": 90
       },
       "heading": {
         "angle": {
-          "val": 0
+          "val": 180
         },
         "inRadians": false
       }
     },
-    "point3Control1": {
+    "gardenLaunchToParkControl": {
       "X": {
-        "val": 26.9306
+        "val": 24
       },
       "Y": {
-        "val": 53.832
-      },
-      "heading": {
-        "angle": {
-          "val": 0
-        },
-        "inRadians": false
+        "val": 31
       }
     },
-    "point4Control1": {
+    "North": {
       "X": {
-        "val": 15.5412
+        "val": 7
       },
       "Y": {
-        "val": 36.8921
-      },
-      "heading": {
-        "angle": {
-          "val": 0
-        },
-        "inRadians": false
-      }
-    },
-    "northLaunchControl": {
-      "X": {
-        "val": 20.3
-      },
-      "Y": {
-        "val": 94.8
+        "val": 135
       },
       "heading": {
         "angle": {
@@ -238,122 +130,66 @@
         },
         "inRadians": false
       }
-    },
-    "North": {
-      "X": {
-        "val": 7
-      },
-      "Y": {
-        "val": 135
-      },
-      "heading": {
-        "angle": {
-          "val": 0
-        },
-        "inRadians": false
-      }
     }
   },
   "interpolations": {},
   "curves": {
-    "StartToGardenLaunch": {
-      "points": [
-        {
-          "ref": "start"
-        },
-        {
-          "ref": "point1Control1"
-        },
-        {
-          "ref": "point1"
-        }
-      ],
-      "interpolation": {
-        "heading": {
-          "ref": "point1"
-        }
-      }
-    },
     "GardenLaunchToGarden": {
       "points": [
         {
-          "ref": "point1"
+          "ref": "gardenStart"
         },
         {
-          "ref": "point2Control1"
+          "ref": "gardenStartToIntakeControl"
         },
         {
-          "ref": "point2"
+          "ref": "gardenIntake"
         }
       ],
       "interpolation": {
         "heading": {
-          "ref": "point2"
+          "ref": "gardenStart"
         }
       }
     },
     "GardenToGardenLaunch": {
       "points": [
         {
-          "ref": "point3Start"
+          "ref": "gardenIntake"
         },
         {
-          "ref": "point3Control1"
+          "ref": "gardenToLaunchControl"
         },
         {
-          "ref": "point3"
+          "ref": "gardenStart"
         }
       ],
       "interpolation": {
         "heading": {
-          "ref": "point3"
+          "ref": "gardenStart"
         }
       }
     },
     "GardenLaunchToPark": {
       "points": [
         {
-          "ref": "point3"
+          "ref": "gardenStart"
         },
         {
-          "ref": "point4Control1"
+          "ref": "gardenLaunchToParkControl"
         },
         {
-          "ref": "point4"
+          "ref": "gardenPark"
         }
       ],
       "interpolation": {
         "start": {
-          "angle": {
-            "val": -90
-          },
-          "inRadians": false
+          "ref": "gardenStart"
         },
         "end": {
-          "angle": {
-            "val": 0
-          },
-          "inRadians": false
+          "ref": "gardenPark"
         },
         "longWay": false
-      }
-    },
-    "NorthStartToLaunch": {
-      "points": [
-        {
-          "ref": "northStart"
-        },
-        {
-          "ref": "northToLaunchControl"
-        },
-        {
-          "ref": "northLaunch"
-        }
-      ],
-      "interpolation": {
-        "heading": {
-          "ref": "northStart"
-        }
       }
     },
     "NorthLaunchToPark": {
@@ -379,9 +215,6 @@
     "OneTipChicago": {
       "curves": [
         {
-          "ref": "NorthStartToLaunch"
-        },
-        {
           "ref": "NorthLaunchToPark"
         }
       ]
@@ -400,6 +233,6 @@
       ]
     }
   },
-  "timeStamp": 1796170846881,
+  "timeStamp": 1796334962350,
   "schema": 0
 }
