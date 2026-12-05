@@ -6,13 +6,11 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple.Direction;
 import com.qualcomm.robotcore.hardware.IMU;
-import com.qualcomm.robotcore.hardware.ImuOrientationOnRobot;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.robotcore.external.navigation.Quaternion;
 
 @SuppressWarnings("unused")
-@TeleOp(name = "SimpleDriving")
-public class SimpleDrivingTele extends LinearOpMode {
+@TeleOp(name = "Simple Driving")
+public class SimpleDriving extends LinearOpMode {
 
     public DcMotorEx fl, fr, rl, rr;
     public IMU imu;

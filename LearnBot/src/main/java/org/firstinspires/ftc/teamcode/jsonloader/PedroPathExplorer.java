@@ -88,6 +88,9 @@ public class PedroPathExplorer extends OpMode {
 
     @Override
     public void init() {
+        topMenu = Values;
+        nameMenu = -1;
+        itemState = -1;
         f = getFollower(hardwareMap);
         status = PedroViz.LoadJSON(hardwareMap);
         okay = PedroViz.Loaded();
@@ -141,6 +144,7 @@ public class PedroPathExplorer extends OpMode {
             log("Press A/B/X/Y to abort");
             if (check()) {
                 f.stop();
+                f.manual();
             }
             update();
             return;
@@ -229,6 +233,12 @@ public class PedroPathExplorer extends OpMode {
             }
         }
         update();
+    }
+
+    @Override
+    public void stop() {
+        f.manual();
+        f.manual(0, 0, 0);
     }
 
     private void displayRange(String header, String[] items, int sel) {
