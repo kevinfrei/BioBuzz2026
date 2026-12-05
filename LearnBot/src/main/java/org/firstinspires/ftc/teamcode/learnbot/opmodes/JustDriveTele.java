@@ -18,7 +18,7 @@ import org.firstinspires.ftc.teamcode.learnbot.helpers.StartingPosition;
 
 @Configurable
 @SuppressWarnings("unused")
-@TeleOp(name = "JustDriving")
+@TeleOp(name = "JustDriveTele [Pedro]")
 public class JustDriveTele extends CommandOpMode implements Loggable {
 
     public Robot robot;
@@ -31,9 +31,14 @@ public class JustDriveTele extends CommandOpMode implements Loggable {
     @Override
     public void uponInit() {
         hardware = new Hardware(hardwareMap);
-        hardware.follower.setPose(new Pose(0, 0, 0));
-        hardware.follower.update();
         robot = new Robot(hardware, Alliance.NONE, StartingPosition.Unspecified);
+        panelsTelemetry.addLine(Hardware.info);
+        if (hardware.follower == null) {
+            panelsTelemetry.addData("shucks", "It's null");
+        } else {
+            hardware.follower.setPose(new Pose(0, 0, 0));
+            hardware.follower.update();
+        }
         controls = new DriverController(driverGamepad, robot);
         // CommandScheduler.scheduleInit(HeadingHelper.RestorePreviousPosition(Pedro.getFollower()));
         CommandScheduler.scheduleJoystick(controls.stickDriver);
