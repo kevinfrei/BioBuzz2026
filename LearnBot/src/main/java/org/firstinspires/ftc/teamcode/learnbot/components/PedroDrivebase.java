@@ -341,7 +341,6 @@ public class PedroDrivebase {
     }
 
     public static Follower getFollower() {
-        // TODO: Can make this an on-demand creation if we'd like :)
         return follower;
     }
 
@@ -397,11 +396,11 @@ public class PedroDrivebase {
 
         // This concerns how the bot is rotating (or not)
         public enum RotationMode {
-            Free,
-            Snap,
+            Free, // Just like it says: Free rotation of the robot
+            Snap, // Snap to the closest angle from a list
             Hold, // Hold the current heading
             Tangential, // Aim toward the translational direction
-            Bidirectional, // Like tangential, but will turn to the closest tangential direction
+            Bidirectional, // Tangential, but turns forward *or backward*, whichever is closest
             Vision, // Use Vision to find the target & aim toward it
             Target_NYI, // The controller is used to specify a desired heading
             None,
@@ -409,9 +408,9 @@ public class PedroDrivebase {
 
         // This concerns how the bot is moving around the field
         public enum TranslationMode {
-            Free,
-            Square,
-            Hold,
+            Free, // Free translation of the robot
+            Square, // Drive at 90 degrees (only fwd/back, or only strafe)
+            Hold, // Keep the current position, aggressively.
             Vision, // Drive toward the target using vision
             Target_NYI, // Drive toward an external target (that is movable using the controller)
             None,
@@ -432,7 +431,7 @@ public class PedroDrivebase {
         // 'stick distance'.
         public static PIDFCoefficients turningPIDValues = new PIDFCoefficients(0.9, 0.3, 0.05, 0);
         // This is the limit above which we don't consider "error" for the turning PID controller.
-        // 4.5 degree 'range' for the error to start accumulating
+        // Basically, there's a 4.5 degree 'range' for the error to start accumulating
         public static double WIND_UP_LIMIT = HalfPi * 0.05;
 
         // These are here to let me change the PIDF on they fly, rather than forcing me to constantly
