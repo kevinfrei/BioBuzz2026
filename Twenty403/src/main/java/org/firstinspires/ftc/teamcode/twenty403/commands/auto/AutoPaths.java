@@ -41,6 +41,26 @@ public class AutoPaths {
         return Paths.curve(gardenStart, point4Control1, gardenPark).constant(gardenStart);
     }
 
+    public Path pathGardenToNorthLaunch() {
+        Pose inbetween = new Pose(60, 37);
+        return Paths.path(
+            Paths.curve(gardenIntake, new Pose(61, 15), inbetween).constant(northLaunch),
+            Paths.line(inbetween, new Pose(62.46, 130.98)).constant(northLaunch)
+        );
+        //        return Paths.curve(northLaunch, new Pose(67,-88), gardenPark).constant(northLaunch);
+    }
+
+    public Path pathNorthLaunchToGardenPark() {
+        Pose inbetween2 = new Pose(60, 26);
+        return Paths.path(
+            Paths.line(northLaunch, inbetween2).constant(northLaunch),
+            Paths.curve(inbetween2, new Pose(20, 24), gardenPark).linear(
+                northLaunch.heading(),
+                gardenPark.heading()
+            )
+        );
+    }
+
     public Path NorthStartToLaunch() {
         return Paths.curve(northStart, northToLaunchControl, northLaunch).constant(northStart);
     }

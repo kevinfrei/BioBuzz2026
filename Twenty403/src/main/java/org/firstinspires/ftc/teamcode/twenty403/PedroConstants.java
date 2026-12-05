@@ -54,8 +54,8 @@ public class PedroConstants {
         c.xPodPort.set(3);
         c.yPodPort.set(2);
         c.ticksPerUnit.set(505.316944406);
-        c.xPodOffset.set(-0.05905511811023623);
-        c.yPodOffset.set(-6.141732283464568);
+        c.xPodOffset.set(-6.0);
+        c.yPodOffset.set(0.05);
         c.xPodDirection.set(OctoQuad.EncoderDirection.REVERSE);
         c.yPodDirection.set(OctoQuad.EncoderDirection.REVERSE);
         c.globalDistanceUnit.set(DistanceUnit.INCH);

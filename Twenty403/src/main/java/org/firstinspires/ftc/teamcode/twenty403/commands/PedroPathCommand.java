@@ -70,7 +70,7 @@ public class PedroPathCommand implements Command {
 
     @Override
     public boolean isFinished() {
-        return !follower.isBusy();
+        return !follower.following() || !follower.isBusy();
         // I *believe* that a properly tuned robot shouldn't need all this stuff
         /*
         if (

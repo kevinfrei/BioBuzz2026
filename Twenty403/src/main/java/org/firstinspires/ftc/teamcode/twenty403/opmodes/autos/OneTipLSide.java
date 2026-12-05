@@ -35,7 +35,9 @@ public class OneTipLSide extends CommandOpMode {
         CommandScheduler.scheduleForState(
             new SequentialCommandGroup(
                 new WaitCommand(14),
+                AutoCommands.Intake(robot),
                 AutoCommands.AutoFirePollen(robot),
+                AutoCommands.StopIntake(robot),
                 new PedroPathCommand(robot.follower, paths.NorthLaunchToPark()),
                 CommandScheduler::terminateOpMode
             ),
