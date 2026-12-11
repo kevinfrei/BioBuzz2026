@@ -4,6 +4,7 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.technototes.library.command.Command;
+import org.firstinspires.ftc.teamcode.jsonloader.PedroViz;
 
 public class PedroPathCommand implements Command {
 
@@ -32,6 +33,15 @@ public class PedroPathCommand implements Command {
 
     public PedroPathCommand(Follower f, Path p) {
         this(f, p, 0);
+    }
+
+    public PedroPathCommand(Follower f, String name) {
+        this(f, null, 0);
+        Path p = PedroViz.getPath(name);
+        if (p == null) {
+            p = PedroViz.getCurve(name);
+        }
+        this.pathChain = p;
     }
 
     public PedroPathCommand(Follower f, Pose startPose, Path p, double maxPower) {

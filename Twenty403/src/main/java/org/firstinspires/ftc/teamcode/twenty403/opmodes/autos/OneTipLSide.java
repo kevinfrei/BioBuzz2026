@@ -45,7 +45,7 @@ public class OneTipLSide extends CommandOpMode {
                 AutoCommands.Intake(robot),
                 AutoCommands.AutoFirePollen(robot),
                 AutoCommands.StopIntake(robot),
-                new PedroPathCommand(robot.follower, PedroViz.getCurve("NorthLaunchToPark")),
+                new PedroPathCommand(robot.follower, "NorthLaunchToPark"),
                 CommandScheduler::terminateOpMode
             ),
             OpModeState.RUN
