@@ -67,7 +67,7 @@ public class Synced3TipPark extends CommandOpMode {
                 new WaitCommand(0.8),
                 new PedroPathCommand(robot.follower, p.PSideFlowerIntToLaunch3()),
                 new WaitCommand(0.5),
-                    a.Fire(robot)),
+                a.Fire(robot),
                 new PedroPathCommand(robot.follower, p.PLaunch3ToNearFlowerInt())
                     .alongWith(t.Intake(robot))
                     .withTimeout(3),
@@ -75,11 +75,15 @@ public class Synced3TipPark extends CommandOpMode {
                 new PedroPathCommand(robot.follower, p.PNearFlowerIntToLaunch4()),
                 new WaitCommand(0.6).alongWith(t.RampUp(robot)),
                 a.Fire(robot),
-                new PedroPathCommand(robot.follower, p.PLaunch4ToSweepInt()).alongWith(t.Intake(robot)),
+                new PedroPathCommand(robot.follower, p.PLaunch4ToSweepInt()).alongWith(
+                    t.Intake(robot)
+                ),
                 new PedroPathCommand(robot.follower, p.PSweepIntToLaunch5()),
                 new WaitCommand(0.6),
                 a.Fire(robot),
-                new PedroPathCommand(robot.follower, p.PLaunch5ToPark()).alongWith(t.IntakeStop(robot)),
+                new PedroPathCommand(robot.follower, p.PLaunch5ToPark()).alongWith(
+                    t.IntakeStop(robot)
+                ),
                 t.GateClose(robot),
                 t.SaveEndOfAuto(robot),
                 t.SaveEndHead(robot),
