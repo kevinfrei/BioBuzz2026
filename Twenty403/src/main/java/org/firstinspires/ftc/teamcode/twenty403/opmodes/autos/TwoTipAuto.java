@@ -51,10 +51,10 @@ public class TwoTipAuto extends CommandOpMode {
                     new PedroPathCommand(robot.follower, PedroViz.getCurve("GardenLaunchToGarden")),
                     new WaitCommand(1.5)
                 ).withTimeout(GARDEN_INTAKE_TIMEOUT),
-                new PedroPathCommand(robot.follower, paths.pathGardenToGardenLaunch()).withTimeout(
-                    4.0
-                ),
-                new PedroPathCommand(robot.follower, PedroViz.getCurve("GardenToGardenLaunch")),
+                new PedroPathCommand(
+                    robot.follower,
+                    PedroViz.getCurve("GardenToGardenLaunch")
+                ).withTimeout(4.0),
                 AutoCommands.AutoFirePollen(robot),
                 AutoCommands.StopIntake(robot),
                 new PedroPathCommand(robot.follower, PedroViz.getCurve("GardenLaunchToPark")),

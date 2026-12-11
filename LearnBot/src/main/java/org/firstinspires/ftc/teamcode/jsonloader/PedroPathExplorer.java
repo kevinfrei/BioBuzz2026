@@ -11,6 +11,7 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import java.util.Locale;
+import org.firstinspires.ftc.teamcode.learnbot.components.PedroDrivebase;
 
 @Utility(name = "Path Explorer")
 public class PedroPathExplorer extends OpMode {
@@ -50,7 +51,7 @@ public class PedroPathExplorer extends OpMode {
         // create your PedroPath follower. If you want to try it without
         // a drivable robot, uncomment the Follower class above, and change
         // this line to "return new Follower();"
-        return PedroConstants.create(map);
+        return PedroDrivebase.createFollower(map);
     }
 
     Follower f;
