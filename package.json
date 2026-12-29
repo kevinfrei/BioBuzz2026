@@ -41,8 +41,10 @@
     "disconnect": "bun run adb disconnect 192.168.43.1:5555",
     "discall": "bun run adb disconnect",
     "- // g-": "",
-    "- // g ": "Open the FTC Panels web interface",
+    "- // g ": "Open some bot-hosted web sites",
     "panel": "bun run open http://192.168.43.1:8001",
+    "limelight": "bun run open http://192.168.43.1:5801",
+    "pedro": "bun run open http://192.168.43.1:10158",
     "- // h-": "",
     "- // h ": "platform-specific commands",
     "- // h+": "",
@@ -92,16 +94,16 @@
     "@freik/typechk": "^0.10.0",
     "@freik/workspace": "^0.8.1",
     "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
-    "lint-staged": "^17.7.0",
+    "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
     "prettier-plugin-java": "^2.12.0",
     "pretty-quick": "^4.2.2",
     "simple-git": "^4.3.0",
     "simple-git-hooks": "^2.14.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "devDependencies": {
-    "@types/bun": "1.4.5"
+    "@types/bun": "1.5.0"
   },
   "simple-git-hooks": {
     "pre-commit": "bunx lint-staged"
